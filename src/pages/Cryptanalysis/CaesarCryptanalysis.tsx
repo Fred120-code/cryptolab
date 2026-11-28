@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState, type JSX } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { caesarAlgorithm } from '@/algorithms';
@@ -14,7 +14,7 @@ import { StagePlaceholder } from '@/components/lab/StagePlaceholder';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { labPath } from '@/config/routes';
-import { bruteForceCaesar, type LanguageChoice } from '@/cryptanalysis';
+import { bruteForceCaesar, hasStandout, type LanguageChoice } from '@/cryptanalysis';
 import { truncateWithEllipsis } from '@/utils/text';
 
 const LONG_PLAINTEXT =
@@ -59,6 +59,7 @@ export function CaesarCryptanalysis(): JSX.Element {
 
   const bestCandidate =
     analysis.letterCount > 0 ? analysis.candidates[analysis.ranking[0]!] : undefined;
+  const standout = analysis.letterCount > 0 && hasStandout(analysis.margin);
 
   return (
     <LabShell
@@ -128,13 +129,14 @@ export function CaesarCryptanalysis(): JSX.Element {
               readabilityHeader={t('cryptanalysis.readability')}
               rankLabel={(rank) => t('cryptanalysis.rank', { rank })}
               hint={t('cryptanalysis.readabilityHint')}
+              topCount={standout ? undefined : 0}
             />
           </>
         )
       }
       details={
         <>
-          {bestCandidate && (
+          {bestCandidate && standout && (
             <BestGuess
               heading={t('cryptanalysis.best.heading')}
               guess={t('cryptanalysis.caesar.best.value', { shift: bestCandidate.shift })}
@@ -149,6 +151,17 @@ export function CaesarCryptanalysis(): JSX.Element {
               }
               confident={analysis.confidence === 'enough'}
             />
+          )}
+
+          {analysis.letterCount > 0 && !standout && (
+            <Card className="gap-3 py-4">
+              <CardContent className="px-4">
+                <div className="flex items-start gap-2 text-sm">
+                  <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <p>{t('cryptanalysis.noStandout')}</p>
+                </div>
+              </CardContent>
+            </Card>
           )}
 
           <Card className="gap-3 py-4">

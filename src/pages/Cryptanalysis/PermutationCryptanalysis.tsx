@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState, type JSX } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { invertPermutation, permutationAlgorithm } from '@/algorithms';
@@ -19,6 +19,7 @@ import {
   MAX_ANALYSIS_BLOCK_SIZE,
   MIN_ANALYSIS_BLOCK_SIZE,
   analyzePermutation,
+  hasStandout,
   type LanguageChoice,
 } from '@/cryptanalysis';
 import { truncateWithEllipsis } from '@/utils/text';
@@ -100,6 +101,7 @@ export function PermutationCryptanalysis(): JSX.Element {
 
   const bestCandidate =
     analysis.status === 'ok' ? analysis.candidates[analysis.ranking[0]!] : undefined;
+  const standout = analysis.status === 'ok' && hasStandout(analysis.margin);
 
   return (
     <LabShell
@@ -215,6 +217,7 @@ export function PermutationCryptanalysis(): JSX.Element {
               readabilityHeader={t('cryptanalysis.readability')}
               rankLabel={(rank) => t('cryptanalysis.rank', { rank })}
               hint={t('cryptanalysis.readabilityHint')}
+              topCount={standout ? undefined : 0}
             />
             {analysis.total > DISPLAY_ALL_UP_TO && (
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -228,7 +231,6 @@ export function PermutationCryptanalysis(): JSX.Element {
                   type="button"
                   variant="outline"
                   className="min-h-11"
-                  aria-pressed={showAll}
                   onClick={() => setShowAll((prev) => !prev)}
                 >
                   {showAll
@@ -242,7 +244,7 @@ export function PermutationCryptanalysis(): JSX.Element {
       }
       details={
         <>
-          {bestCandidate && (
+          {bestCandidate && standout && (
             <BestGuess
               heading={t('cryptanalysis.best.heading')}
               guess={t('cryptanalysis.permutation.best.value', {
@@ -260,6 +262,17 @@ export function PermutationCryptanalysis(): JSX.Element {
               }
               confident={analysis.status === 'ok' && analysis.confidence === 'enough'}
             />
+          )}
+
+          {analysis.status === 'ok' && !standout && (
+            <Card className="gap-3 py-4">
+              <CardContent className="px-4">
+                <div className="flex items-start gap-2 text-sm">
+                  <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <p>{t('cryptanalysis.noStandout')}</p>
+                </div>
+              </CardContent>
+            </Card>
           )}
 
           <Card className="gap-3 py-4">

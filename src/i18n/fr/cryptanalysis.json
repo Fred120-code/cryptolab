@@ -31,6 +31,7 @@
       "enough": "Cette hypothèse se détache nettement des autres.",
       "limited": "Message court ou résultats proches : la statistique ne permet pas de conclure avec certitude. Lisez les premières hypothèses et jugez par vous-même."
     },
+    "noStandout": "Aucune hypothèse ne se détache\u00A0: tous les résultats sont aussi peu lisibles les uns que les autres. Le cryptogramme est peut-être trop court, ou ne correspond pas au chiffrement ou à la langue choisis.",
     "links": {
       "backToLab": "Revenir au laboratoire"
     },

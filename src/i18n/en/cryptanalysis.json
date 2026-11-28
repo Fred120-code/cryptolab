@@ -31,6 +31,7 @@
       "enough": "This guess clearly stands out from the others.",
       "limited": "Short message or close scores: statistics cannot conclude with certainty. Read the top guesses and judge for yourself."
     },
+    "noStandout": "No hypothesis stands out: all the results are equally unreadable. The ciphertext may be too short, or may not match the chosen cipher or language.",
     "links": {
       "backToLab": "Back to laboratory"
     },

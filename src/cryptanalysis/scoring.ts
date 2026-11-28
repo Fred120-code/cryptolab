@@ -136,3 +136,20 @@ export function assessConfidence(
     ? 'enough'
     : 'limited';
 }
+
+/**
+ * Écart minimal entre les deux meilleurs scores en dessous duquel aucune
+ * hypothèse ne se détache (seuil heuristique).
+ */
+export const MIN_STANDOUT_MARGIN = 0.1;
+
+/**
+ * Indique si la meilleure hypothèse se détache suffisamment de la deuxième
+ * pour être présentée comme résultat principal.
+ *
+ * @param margin Écart de score entre les deux meilleurs candidats.
+ * @returns `true` si l'écart atteint {@link MIN_STANDOUT_MARGIN}.
+ */
+export function hasStandout(margin: number): boolean {
+  return margin >= MIN_STANDOUT_MARGIN;
+}

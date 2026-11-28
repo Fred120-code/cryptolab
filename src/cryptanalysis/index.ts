@@ -10,8 +10,10 @@ export {
   MIN_COVERAGE_FOR_SHORT,
   MIN_MARGIN,
   MIN_RELIABLE_LETTERS,
+  MIN_STANDOUT_MARGIN,
   assessConfidence,
   bestScore,
+  hasStandout,
   scoreText,
   type TextScore,
 } from './scoring';
