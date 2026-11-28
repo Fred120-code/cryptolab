@@ -28,3 +28,17 @@ export function normalizeLetters(text: string): string {
 
   return result;
 }
+
+/**
+ * Tronque un texte au-delà d'une longueur maximale en ajoutant une ellipse (« … »).
+ *
+ * @param text Chaîne à tronquer éventuellement.
+ * @param max Longueur maximale avant troncature.
+ * @returns Le texte inchangé s'il tient dans `max` caractères, sinon les `max` premiers caractères suivis de « … ».
+ */
+export function truncateWithEllipsis(text: string, max: number): string {
+  if (text.length <= max) {
+    return text;
+  }
+  return `${text.slice(0, max)}…`;
+}

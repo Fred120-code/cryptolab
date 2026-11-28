@@ -6,6 +6,7 @@
     "letterCount_one": "{{count}} letter analysed",
     "letterCount_other": "{{count}} letters analysed",
     "maxLength": "Limited to {{max, number}} characters.",
+    "normalizedNotice": "Spaces, accents, and punctuation marks are ignored.",
     "readabilityHint": "Readability is relative: 100 marks the best of the tested candidates, not a guarantee that the text makes sense.",
     "examplesLabel": "Examples",
     "language": {
@@ -16,6 +17,7 @@
     },
     "sort": {
       "label": "Sort results",
+      "byOrder": "By order",
       "byShift": "By shift",
       "byReadability": "By readability"
     },
@@ -48,6 +50,33 @@
         "value": "Shift {{shift}}"
       },
       "explain": "With only 26 possible keys, the Caesar cipher is broken by brute force: we try every shift and look for the one that produces readable text. Readability is estimated from letter frequencies and the presence of common words."
+    },
+    "permutation": {
+      "blockSizeLabel": "Block size",
+      "countHint": "{{size}} letters per block: {{count, number}} possible permutations.",
+      "examples": {
+        "informatique": "Example: INFORMATIQUE (blocks of 4)",
+        "securite": "Example: SECURITE (blocks of 5)",
+        "message": "Example: MESSAGE (blocks of 3)",
+        "td1": "Course ciphertext: OEDCNEMUT",
+        "td2": "Course ciphertext: OBNOUJRU"
+      },
+      "empty": "Enter a ciphertext containing at least one letter to test permutations.",
+      "badLength": "The ciphertext has {{length}} letters: this is not a multiple of {{size}}. Possible block sizes for this length: {{sizes}}.",
+      "badLengthNone": "The ciphertext has {{length}} letters: no block size between 2 and 6 fits. With a block permutation, the ciphertext length is always a multiple of the block size: check the ciphertext.",
+      "table": {
+        "caption": "The permutations tested, with the resulting text",
+        "permutation": "Permutation",
+        "text": "Resulting text"
+      },
+      "best": {
+        "value": "Permutation ({{permutation}})",
+        "meta": "Detected language: {{language}} · inverse permutation applied to the ciphertext: ({{inverse}})"
+      },
+      "shownCount": "{{shown}} permutations shown out of {{total, number}}.",
+      "showAll": "Show all {{count, number}} permutations",
+      "showTop": "Show only the top {{count}}",
+      "explain": "For a block size n, there are n! possible permutations (6 for blocks of 3, 120 for 5, 720 for 6). The tool tries them all, applies the inverse permutation to each block of the ciphertext, and ranks the resulting texts. If the message was padded with X, they appear at the end of the text."
     }
   }
 }

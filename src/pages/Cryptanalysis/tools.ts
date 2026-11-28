@@ -9,4 +9,7 @@ export const CRYPTANALYSIS_TOOLS: Partial<Record<AlgorithmId, LazyExoticComponen
     caesar: lazy(() =>
       import('./CaesarCryptanalysis').then((m) => ({ default: m.CaesarCryptanalysis })),
     ),
+    permutation: lazy(() =>
+      import('./PermutationCryptanalysis').then((m) => ({ default: m.PermutationCryptanalysis })),
+    ),
   };
