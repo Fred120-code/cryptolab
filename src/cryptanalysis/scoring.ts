@@ -12,6 +12,21 @@ import {
 export const COVERAGE_WEIGHT = 2;
 
 /**
+ * Seuil heuristique minimal de lettres pour juger une analyse statistique fiable sans forte couverture lexicale.
+ */
+export const MIN_RELIABLE_LETTERS = 20;
+
+/**
+ * Écart minimal heuristique entre les deux meilleurs scores pour conclure avec confiance.
+ */
+export const MIN_MARGIN = 0.3;
+
+/**
+ * Couverture lexicale minimale heuristique permettant de conclure sur un message court.
+ */
+export const MIN_COVERAGE_FOR_SHORT = 0.8;
+
+/**
  * Résultat d'évaluation statistique et lexicale d'un texte pour une langue donnée.
  */
 export interface TextScore {
@@ -97,4 +112,27 @@ export function bestScore(text: string, choice: LanguageChoice): TextScore {
     return enScore.score > frScore.score ? enScore : frScore;
   }
   return scoreText(text, choice);
+}
+
+/**
+ * Évalue le niveau de confiance heuristique d'une analyse cryptographique.
+ *
+ * Retourne `'enough'` si l'écart entre les deux meilleurs scores atteint {@link MIN_MARGIN}
+ * et que le texte est suffisamment long ({@link MIN_RELIABLE_LETTERS}) ou bien couvert
+ * lexicalement ({@link MIN_COVERAGE_FOR_SHORT}).
+ *
+ * @param margin Écart de score entre les deux meilleurs candidats.
+ * @param letterCount Nombre de lettres analysées.
+ * @param topCoverage Couverture lexicale du meilleur candidat (entre 0 et 1).
+ * @returns `'enough'` ou `'limited'`.
+ */
+export function assessConfidence(
+  margin: number,
+  letterCount: number,
+  topCoverage: number,
+): 'enough' | 'limited' {
+  return margin >= MIN_MARGIN &&
+    (letterCount >= MIN_RELIABLE_LETTERS || topCoverage >= MIN_COVERAGE_FOR_SHORT)
+    ? 'enough'
+    : 'limited';
 }

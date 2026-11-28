@@ -5,12 +5,14 @@ export {
   type AnalysisLanguage,
   type LanguageChoice,
 } from './languages';
-export { COVERAGE_WEIGHT, bestScore, scoreText, type TextScore } from './scoring';
 export {
+  COVERAGE_WEIGHT,
   MIN_COVERAGE_FOR_SHORT,
   MIN_MARGIN,
   MIN_RELIABLE_LETTERS,
-  bruteForceCaesar,
-  type CaesarAnalysis,
-  type CaesarCandidate,
-} from './caesar';
+  assessConfidence,
+  bestScore,
+  scoreText,
+  type TextScore,
+} from './scoring';
+export { bruteForceCaesar, type CaesarAnalysis, type CaesarCandidate } from './caesar';
