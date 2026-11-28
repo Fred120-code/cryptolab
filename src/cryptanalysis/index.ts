@@ -16,3 +16,13 @@ export {
   type TextScore,
 } from './scoring';
 export { bruteForceCaesar, type CaesarAnalysis, type CaesarCandidate } from './caesar';
+export {
+  MAX_ANALYSIS_BLOCK_SIZE,
+  MIN_ANALYSIS_BLOCK_SIZE,
+  SCORING_SAMPLE_LETTERS,
+  analyzePermutation,
+  generatePermutations,
+  validBlockSizes,
+  type PermutationAnalysis,
+  type PermutationCandidate,
+} from './permutation';
