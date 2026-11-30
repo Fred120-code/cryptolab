@@ -1,22 +1,7 @@
 import { caesarAlgorithm } from '@/algorithms';
 import { normalizeLetters } from '@/utils/text';
 import type { AnalysisLanguage, LanguageChoice } from './languages';
-import { bestScore } from './scoring';
-
-/**
- * Seuil heuristique minimal de lettres pour juger une analyse statistique fiable sans forte couverture lexicale.
- */
-export const MIN_RELIABLE_LETTERS = 20;
-
-/**
- * Écart minimal heuristique entre les deux meilleurs scores pour conclure avec confiance.
- */
-export const MIN_MARGIN = 0.3;
-
-/**
- * Couverture lexicale minimale heuristique permettant de conclure sur un message court.
- */
-export const MIN_COVERAGE_FOR_SHORT = 0.8;
+import { assessConfidence, bestScore } from './scoring';
 
 /**
  * Hypothèse de déchiffrement de César pour un décalage donné.
@@ -129,11 +114,7 @@ export function bruteForceCaesar(ciphertext: string, choice: LanguageChoice): Ca
   const first = candidates[ranking[0]!]!;
   const second = candidates[ranking[1]!]!;
   const margin = first.score - second.score;
-  const confidence: 'enough' | 'limited' =
-    margin >= MIN_MARGIN &&
-    (letterCount >= MIN_RELIABLE_LETTERS || first.coverage >= MIN_COVERAGE_FOR_SHORT)
-      ? 'enough'
-      : 'limited';
+  const confidence = assessConfidence(margin, letterCount, first.coverage);
 
   return {
     letterCount,

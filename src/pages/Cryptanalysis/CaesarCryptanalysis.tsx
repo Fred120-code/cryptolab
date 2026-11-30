@@ -1,20 +1,21 @@
-import { useDeferredValue, useId, useMemo, useState, type JSX } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { useDeferredValue, useMemo, useState, type JSX } from 'react';
+import { ArrowLeft, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { caesarAlgorithm } from '@/algorithms';
 import { SegmentedToggle } from '@/components/common/SegmentedToggle';
 import { BestGuess } from '@/components/cryptanalysis/BestGuess';
 import { CandidateTable, type CandidateRow } from '@/components/cryptanalysis/CandidateTable';
+import { CiphertextField } from '@/components/cryptanalysis/CiphertextField';
+import { LanguagePicker } from '@/components/cryptanalysis/LanguagePicker';
 import { LabParamsCard } from '@/components/lab/LabParamsCard';
 import { LabShell } from '@/components/lab/LabShell';
 import { StagePlaceholder } from '@/components/lab/StagePlaceholder';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { labPath } from '@/config/routes';
-import { bruteForceCaesar, type LanguageChoice } from '@/cryptanalysis';
+import { bruteForceCaesar, hasStandout, type LanguageChoice } from '@/cryptanalysis';
+import { truncateWithEllipsis } from '@/utils/text';
 
 const LONG_PLAINTEXT =
   'LA CRYPTOGRAPHIE EST UNE DISCIPLINE FONDAMENTALE DE LA SECURITE INFORMATIQUE';
@@ -31,8 +32,6 @@ type SortMode = 'shift' | 'readability';
  */
 export function CaesarCryptanalysis(): JSX.Element {
   const { t } = useTranslation();
-  const textareaId = useId();
-  const counterId = useId();
 
   const [ciphertext, setCiphertext] = useState('ERQMRXU');
   const [language, setLanguage] = useState<LanguageChoice>('auto');
@@ -52,7 +51,7 @@ export function CaesarCryptanalysis(): JSX.Element {
     return ordered.map((c) => ({
       id: String(c.shift),
       label: String(c.shift),
-      text: c.text,
+      text: truncateWithEllipsis(c.text, 120),
       readability: c.readability,
       rank: c.rank,
     }));
@@ -60,32 +59,19 @@ export function CaesarCryptanalysis(): JSX.Element {
 
   const bestCandidate =
     analysis.letterCount > 0 ? analysis.candidates[analysis.ranking[0]!] : undefined;
+  const standout = analysis.letterCount > 0 && hasStandout(analysis.margin);
 
   return (
     <LabShell
       form={
         <LabParamsCard title={t('cryptanalysis.paramsTitle')}>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={textareaId}>{t('cryptanalysis.ciphertextLabel')}</Label>
-            <Textarea
-              id={textareaId}
-              value={ciphertext}
-              onChange={(e) => setCiphertext(e.target.value)}
-              rows={3}
-              maxLength={MAX_CIPHERTEXT_LENGTH}
-              aria-describedby={counterId}
-              spellCheck={false}
-              autoComplete="off"
-              placeholder={t('cryptanalysis.ciphertextPlaceholder')}
-              className="font-mono text-base md:text-sm"
-            />
-            <p id={counterId} className="text-xs text-muted-foreground">
-              {t('cryptanalysis.letterCount', { count: analysis.letterCount })}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {t('cryptanalysis.maxLength', { max: MAX_CIPHERTEXT_LENGTH })}
-            </p>
-          </div>
+          <CiphertextField
+            value={ciphertext}
+            onChange={setCiphertext}
+            maxLength={MAX_CIPHERTEXT_LENGTH}
+            letterCount={analysis.letterCount}
+            normalizedNotice={/[^A-Za-z]/.test(ciphertext)}
+          />
 
           <div
             role="group"
@@ -118,19 +104,7 @@ export function CaesarCryptanalysis(): JSX.Element {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <Label>{t('cryptanalysis.language.label')}</Label>
-            <SegmentedToggle<LanguageChoice>
-              value={language}
-              onChange={setLanguage}
-              groupLabel={t('cryptanalysis.language.label')}
-              options={[
-                { value: 'auto', label: t('cryptanalysis.language.auto') },
-                { value: 'fr', label: t('cryptanalysis.language.fr') },
-                { value: 'en', label: t('cryptanalysis.language.en') },
-              ]}
-            />
-          </div>
+          <LanguagePicker value={language} onChange={setLanguage} />
         </LabParamsCard>
       }
       stage={
@@ -155,13 +129,14 @@ export function CaesarCryptanalysis(): JSX.Element {
               readabilityHeader={t('cryptanalysis.readability')}
               rankLabel={(rank) => t('cryptanalysis.rank', { rank })}
               hint={t('cryptanalysis.readabilityHint')}
+              topCount={standout ? undefined : 0}
             />
           </>
         )
       }
       details={
         <>
-          {bestCandidate && (
+          {bestCandidate && standout && (
             <BestGuess
               heading={t('cryptanalysis.best.heading')}
               guess={t('cryptanalysis.caesar.best.value', { shift: bestCandidate.shift })}
@@ -176,6 +151,17 @@ export function CaesarCryptanalysis(): JSX.Element {
               }
               confident={analysis.confidence === 'enough'}
             />
+          )}
+
+          {analysis.letterCount > 0 && !standout && (
+            <Card className="gap-3 py-4">
+              <CardContent className="px-4">
+                <div className="flex items-start gap-2 text-sm">
+                  <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <p>{t('cryptanalysis.noStandout')}</p>
+                </div>
+              </CardContent>
+            </Card>
           )}
 
           <Card className="gap-3 py-4">

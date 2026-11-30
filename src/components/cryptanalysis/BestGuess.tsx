@@ -47,7 +47,14 @@ export function BestGuess({
       </CardHeader>
       <CardContent className="flex flex-col gap-2 px-4">
         <p className="text-lg font-semibold">{guess}</p>
-        <p className="font-mono text-base break-words">{text}</p>
+        <div
+          tabIndex={0}
+          role="group"
+          aria-labelledby={headingId}
+          className="max-h-32 overflow-y-auto rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <p className="font-mono text-base break-words">{text}</p>
+        </div>
         {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
         <div className="flex items-start gap-2 text-sm">
           {confident ? (

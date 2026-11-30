@@ -6,6 +6,7 @@
     "letterCount_one": "{{count}} lettre analysée",
     "letterCount_other": "{{count}} lettres analysées",
     "maxLength": "Limité à {{max, number}} caractères.",
+    "normalizedNotice": "Les espaces, accents et signes de ponctuation sont ignorés.",
     "readabilityHint": "La lisibilité est relative\u00A0: 100 désigne le meilleur des candidats testés, pas la garantie que le texte ait un sens.",
     "examplesLabel": "Exemples",
     "language": {
@@ -16,6 +17,7 @@
     },
     "sort": {
       "label": "Tri des résultats",
+      "byOrder": "Par ordre",
       "byShift": "Par décalage",
       "byReadability": "Par lisibilité"
     },
@@ -29,6 +31,7 @@
       "enough": "Cette hypothèse se détache nettement des autres.",
       "limited": "Message court ou résultats proches : la statistique ne permet pas de conclure avec certitude. Lisez les premières hypothèses et jugez par vous-même."
     },
+    "noStandout": "Aucune hypothèse ne se détache\u00A0: tous les résultats sont aussi peu lisibles les uns que les autres. Le cryptogramme est peut-être trop court, ou ne correspond pas au chiffrement ou à la langue choisis.",
     "links": {
       "backToLab": "Revenir au laboratoire"
     },
@@ -48,6 +51,33 @@
         "value": "Décalage {{shift}}"
       },
       "explain": "Avec seulement 26 clés possibles, le chiffre de César se casse par force brute\u00A0: on essaie tous les décalages et on cherche celui qui donne un texte lisible. La lisibilité est estimée à partir de la fréquence des lettres et de la présence de mots courants."
+    },
+    "permutation": {
+      "blockSizeLabel": "Taille des blocs",
+      "countHint": "{{size}} lettres par bloc\u00A0: {{count, number}} permutations possibles.",
+      "examples": {
+        "informatique": "Exemple\u00A0: INFORMATIQUE (blocs de 4)",
+        "securite": "Exemple\u00A0: SECURITE (blocs de 5)",
+        "message": "Exemple\u00A0: MESSAGE (blocs de 3)",
+        "td1": "Cryptogramme du TD\u00A0: OEDCNEMUT",
+        "td2": "Cryptogramme du TD\u00A0: OBNOUJRU"
+      },
+      "empty": "Saisissez un cryptogramme contenant au moins une lettre pour tester les permutations.",
+      "badLength": "Le cryptogramme compte {{length}} lettres\u00A0: ce n'est pas un multiple de {{size}}. Tailles de bloc possibles pour cette longueur\u00A0: {{sizes}}.",
+      "badLengthNone": "Le cryptogramme compte {{length}} lettres\u00A0: aucune taille de bloc entre 2 et 6 ne convient. Avec une permutation de blocs, la longueur du texte chiffré est toujours un multiple de la taille de bloc\u00A0: vérifiez le cryptogramme.",
+      "table": {
+        "caption": "Les permutations testées, avec le texte obtenu",
+        "permutation": "Permutation",
+        "text": "Texte obtenu"
+      },
+      "best": {
+        "value": "Permutation ({{permutation}})",
+        "meta": "Langue reconnue\u00A0: {{language}} · permutation inverse appliquée au cryptogramme\u00A0: ({{inverse}})"
+      },
+      "shownCount": "{{shown}} permutations affichées sur {{total, number}}.",
+      "showAll": "Afficher les {{count, number}} permutations",
+      "showTop": "Afficher seulement les {{count}} meilleures",
+      "explain": "Pour une taille de bloc n, il existe n! permutations possibles (6 pour des blocs de 3, 120 pour 5, 720 pour 6). L'outil les essaie toutes, applique la permutation inverse à chaque bloc du cryptogramme et classe les textes obtenus. Si le message a été complété par des X, ils apparaissent à la fin du texte."
     }
   }
 }
